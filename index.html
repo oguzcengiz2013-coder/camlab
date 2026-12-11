@@ -12,7 +12,7 @@ main{max-width:1450px;margin:auto;padding:20px;display:grid;grid-template-column
 </style>
 </head>
 <body>
-<header><div class="logo"><svg class="ui-icon icon-camera" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h4l2-3h4l2 3h4a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2Z"/><circle cx="12" cy="14" r="4"/></svg></div><div><h1>Camera Lab <span class="tag">17 effects</span></h1><p>Live camera effects · Video cutter</p></div></header>
+<header><div class="logo"><svg class="ui-icon icon-camera" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h4l2-3h4l2 3h4a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2Z"/><circle cx="12" cy="14" r="4"/></svg></div><div><h1>Camera Lab <span class="tag">20 effects</span></h1><p>Live camera effects · Video cutter</p></div></header>
 <main>
 <section class="panel"><h2>Live preview</h2><div class="preview"><canvas id="screen" width="1280" height="720"></canvas><div class="placeholder" id="placeholder">Select <b>Start Camera</b> to begin.<br>Camera access works on HTTPS or localhost.</div></div><p id="status" class="status" role="status">Camera is off.</p>
 <div class="toolbar"><button id="start" class="primary"><svg class="ui-icon icon-video" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2" y="5" width="14" height="14" rx="2"/><path d="m16 10 6-4v12l-6-4"/></svg> Start Camera</button><button id="flip"><svg class="ui-icon icon-switch" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m17 2 4 4-4 4M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4m14-1v2a3 3 0 0 1-3 3H3"/></svg> Switch Camera</button><button id="shot" disabled><svg class="ui-icon icon-photo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 8h4l2-3h4l2 3h4a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2Z"/><circle cx="12" cy="14" r="4"/><path d="m19 2-1 3h3l-2 3"/></svg> Take Photo</button><button id="record" disabled><svg class="ui-icon icon-record" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8" fill="#ff637a" stroke="none"/></svg> Record Video</button><button id="pause" disabled><svg class="ui-icon icon-pause" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="6" y="4" width="4" height="16" rx="1" fill="currentColor" stroke="none"/><rect x="14" y="4" width="4" height="16" rx="1" fill="currentColor" stroke="none"/></svg> Pause</button><button id="stop" disabled><svg class="ui-icon icon-stop" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="5" width="14" height="14" rx="2" fill="currentColor" stroke="none"/></svg> Stop</button></div>
@@ -25,13 +25,13 @@ main{max-width:1450px;margin:auto;padding:20px;display:grid;grid-template-column
 <section class="panel"><h2>Video cutter <span class="tag">Trim & export</span></h2><p class="hint">Choose a video from your device, set the start/end positions, preview the selection, then export the cut clip in WebM format. Your files are processed locally.</p>
 <label class="file-btn" for="videoFile"><svg class="ui-icon icon-folder" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 5h6l2 2h10v13H3Z"/></svg> Choose a Video</label><input type="file" id="videoFile" accept="video/*"><div id="editorInfo" class="status">No video selected.</div><video id="editor" class="editor-preview" controls playsinline></video><div class="controls"><div class="row"><label for="startTime">Start (sec)</label><input id="startTime" type="number" min="0" step="0.1" value="0"><label for="endTime">End (sec)</label><input id="endTime" type="number" min="0" step="0.1" value="0"></div><div class="row"><label for="trimStart">Start marker</label><input id="trimStart" class="grow" type="range" min="0" max="100" step="0.1" value="0"></div><div class="row"><label for="trimEnd">End marker</label><input id="trimEnd" class="grow" type="range" min="0" max="100" step="0.1" value="100"></div><div class="toolbar"><button id="previewCut" disabled><svg class="ui-icon icon-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m7 4 14 8-14 8Z" fill="currentColor" stroke="none"/></svg> Preview Cut</button><button id="exportCut" class="primary" disabled><svg class="ui-icon icon-scissors" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="m8 8 13 13M8 16 21 3"/></svg> Export Cut</button><button id="cancelCut" disabled>Cancel Export</button></div><p class="time" id="cutStatus">Trimmed video export requires MediaRecorder and video playback support in your browser.</p></div>
 <video id="trimVideo" playsinline preload="auto" muted></video><canvas id="trimCanvas" width="1280" height="720" style="display:none"></canvas></section>
-<section class="panel"><h2>How it works</h2><p><b>17 live effects:</b> Normal, Grayscale, Sepia, Invert, Vintage, Noir, Neon, Comic, Pixelate, Blur, Glitch, Mirror Split, Rainbow, Posterize, Thermal, Edge Sketch and Kaleidoscope.</p><p><b>Recording:</b> Pause/resume to create cuts while recording. The video cutter can trim uploaded videos or newly saved recordings (export from the cutter is silent).</p><p class="hint">Browser notes: Chrome or Edge on desktop is recommended. Camera permissions require a secure page (HTTPS) or http://localhost. Some browsers may not support recording, export, or some source video formats.</p></section>
+<section class="panel"><h2>How it works</h2><p><b>20 live effects:</b> Normal, Grayscale, Sepia, Invert, Vintage, Noir, Neon, Comic, Pixelate, Blur, Glitch, Mirror Split, Vertical Mirror, Quad Mirror, Mirror Strips, Rainbow, Posterize, Thermal, Edge Sketch, Kaleidoscope.</p><p><b>Recording:</b> Pause/resume to create cuts while recording. The video cutter can trim uploaded videos or newly saved recordings (export from the cutter is silent).</p><p class="hint">Browser notes: Chrome or Edge on desktop is recommended. Camera permissions require a secure page (HTTPS) or http://localhost. Some browsers may not support recording, export, or some source video formats.</p></section>
 </main><footer>Camera Lab — runs in your browser. No uploads or external libraries.</footer>
 <video id="camera" autoplay muted playsinline></video>
 <script>
 (()=>{'use strict';
 const $=id=>document.getElementById(id), canvas=$('screen'),cx=canvas.getContext('2d',{willReadFrequently:true}), camera=$('camera'), status=$('status');
-const effects=['Normal','Grayscale','Sepia','Invert','Vintage','Noir','Neon','Comic','Pixelate','Blur','Glitch','Mirror Split','Rainbow','Posterize','Thermal','Edge Sketch','Kaleidoscope'];
+const effects=['Normal','Grayscale','Sepia','Invert','Vintage','Noir','Neon','Comic','Pixelate','Blur','Glitch','Mirror Split','Vertical Mirror','Quad Mirror','Mirror Strips','Rainbow','Posterize','Thermal','Edge Sketch','Kaleidoscope'];
 let effect='Normal',stream=null,micStream=null,recorder=null,chunks=[],recording=false,paused=false,facing='user',raf=0,lastFrameTime=0,videoUrl=null,trimUrl=null,trimAbort=false,exporting=false;
 const internal=document.createElement('canvas');internal.width=canvas.width;internal.height=canvas.height;const ix=internal.getContext('2d',{willReadFrequently:true});
 // Half-resolution kaleidoscope processing with cached pixel lookup.
@@ -64,6 +64,7 @@ async function stopCamera(){cancelAnimationFrame(raf);if(stream){stream.getTrack
 async function startCamera(){if(recording){setStatus('Stop recording before switching cameras.');return}await stopCamera();try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:facing},width:{ideal:1280},height:{ideal:720}},audio:false});camera.srcObject=stream;await camera.play();$('placeholder').hidden=true;$('shot').disabled=false;$('record').disabled=!canRecord();setStatus('Camera is ready.');drawLoop()}catch(e){setStatus('Camera error: '+(e.message||e.name)+'. Use HTTPS or localhost, and allow camera access.');$('placeholder').hidden=false}}
 $('start').onclick=startCamera;$('flip').onclick=()=>{facing=facing==='user'?'environment':'user';startCamera()};
 function drawCover(ctx,img,w,h){const sw=img.videoWidth||img.naturalWidth,sh=img.videoHeight||img.naturalHeight;if(!sw||!sh)return;const scale=Math.max(w/sw,h/sh),dw=sw*scale,dh=sh*scale;ctx.drawImage(img,(w-dw)/2,(h-dh)/2,dw,dh)}
+
 function render(){const w=canvas.width,h=canvas.height;if(!camera.videoWidth){cx.fillStyle='#05080e';cx.fillRect(0,0,w,h);return}ix.save();ix.clearRect(0,0,w,h);if($('mirror').checked){ix.translate(w,0);ix.scale(-1,1)}drawCover(ix,camera,w,h);ix.restore();
 const strength=intensity(),t=performance.now()/1000;
 if(effect==='Kaleidoscope'){
@@ -75,7 +76,33 @@ if(effect==='Kaleidoscope'){
  ko.putImageData(out,0,0);
  cx.imageSmoothingEnabled=true;cx.drawImage(kaleidoOut,0,0,w,h);
 }else if(effect==='Blur'){cx.clearRect(0,0,w,h);cx.save();cx.filter=`blur(${(strength*12).toFixed(1)}px)`;cx.drawImage(internal,0,0);cx.restore()}else if(effect==='Pixelate'){const tile=Math.max(2,Math.round(2+strength*26)),pw=Math.ceil(w/tile),ph=Math.ceil(h/tile);const mini=document.createElement('canvas');mini.width=pw;mini.height=ph;const m=mini.getContext('2d');m.drawImage(internal,0,0,pw,ph);cx.imageSmoothingEnabled=false;cx.drawImage(mini,0,0,pw,ph,0,0,w,h);cx.imageSmoothingEnabled=true}else{
-if(effect==='Normal'||effect==='Mirror Split'){cx.drawImage(internal,0,0,w,h);if(effect==='Mirror Split'){cx.save();cx.translate(w,0);cx.scale(-1,1);cx.drawImage(internal,0,0,w/2,h,0,0,w/2,h);cx.restore()}return;}
+if(effect==='Normal'||effect==='Mirror Split'||effect==='Vertical Mirror'||effect==='Quad Mirror'||effect==='Mirror Strips'){
+ cx.drawImage(internal,0,0,w,h);
+ if(effect==='Mirror Split'){
+  cx.save();cx.translate(w,0);cx.scale(-1,1);cx.drawImage(internal,0,0,w/2,h,0,0,w/2,h);cx.restore();
+ }else if(effect==='Vertical Mirror'){
+  cx.clearRect(0,0,w,h);
+  cx.drawImage(internal,0,0,w,h/2,0,0,w,h/2);
+  cx.save();cx.translate(0,h);cx.scale(1,-1);cx.drawImage(internal,0,0,w,h/2,0,0,w,h/2);cx.restore();
+ }else if(effect==='Quad Mirror'){
+  cx.clearRect(0,0,w,h);
+  const hw=w/2,hh=h/2;
+  cx.drawImage(internal,0,0,hw,hh);
+  cx.save();cx.translate(w,0);cx.scale(-1,1);cx.drawImage(internal,0,0,hw,hh);cx.restore();
+  cx.save();cx.translate(0,h);cx.scale(1,-1);cx.drawImage(internal,0,0,hw,hh);cx.restore();
+  cx.save();cx.translate(w,h);cx.scale(-1,-1);cx.drawImage(internal,0,0,hw,hh);cx.restore();
+ }else if(effect==='Mirror Strips'){
+  cx.clearRect(0,0,w,h);
+  const strips=4+Math.round(strength*4),sw=w/strips;
+  for(let i=0;i<strips;i++){
+   cx.save();
+   if(i%2){cx.translate((i+1)*sw,0);cx.scale(-1,1);cx.drawImage(internal,0,0,sw,h,0,0,sw,h)}
+   else{cx.drawImage(internal,0,0,sw,h,i*sw,0,sw,h)}
+   cx.restore();
+  }
+ }
+ return;
+}
 let im=ix.getImageData(0,0,w,h),d=im.data;
 if(effect!=='Normal'&&effect!=='Mirror Split'){
 const orig=(effect==='Edge Sketch')?new Uint8ClampedArray(d):null;
